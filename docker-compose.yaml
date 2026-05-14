@@ -9,20 +9,15 @@ services:
       HOST: "0.0.0.0"
       PORT: "3100"
       PAPERCLIP_HOME: "/paperclip"
-
       PAPERCLIP_DEPLOYMENT_MODE: "authenticated"
       PAPERCLIP_DEPLOYMENT_EXPOSURE: "private"
       PAPERCLIP_PUBLIC_URL: "${PAPERCLIP_PUBLIC_URL}"
-
       BETTER_AUTH_SECRET: "${BETTER_AUTH_SECRET}"
-
       OPENAI_API_KEY: "${OPENAI_API_KEY:-dummy}"
       OPENAI_BASE_URL: "${OPENAI_BASE_URL}"
       OPENAI_MODEL: "${OPENAI_MODEL:-qwen}"
-
     volumes:
       - paperclip-data:/paperclip
-
     restart: unless-stopped
 
 volumes:
