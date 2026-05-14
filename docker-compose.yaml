@@ -7,12 +7,23 @@ services:
       - "${PAPERCLIP_PORT:-3100}:3100"
     environment:
       HOST: "0.0.0.0"
+      PORT: "3100"
       PAPERCLIP_HOME: "/paperclip"
-      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
-      ANTHROPIC_API_KEY: "${ANTHROPIC_API_KEY:-}"
+
       PAPERCLIP_DEPLOYMENT_MODE: "authenticated"
       PAPERCLIP_DEPLOYMENT_EXPOSURE: "private"
-      PAPERCLIP_PUBLIC_URL: "${PAPERCLIP_PUBLIC_URL:-http://localhost:3100}"
-      BETTER_AUTH_SECRET: "${BETTER_AUTH_SECRET:?BETTER_AUTH_SECRET must be set}"
+      PAPERCLIP_PUBLIC_URL: "${PAPERCLIP_PUBLIC_URL}"
+
+      BETTER_AUTH_SECRET: "${BETTER_AUTH_SECRET}"
+
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-dummy}"
+      OPENAI_BASE_URL: "${OPENAI_BASE_URL}"
+      OPENAI_MODEL: "${OPENAI_MODEL:-qwen}"
+
     volumes:
-      - "${PAPERCLIP_DATA_DIR:-../data/docker-paperclip}:/paperclip"
+      - paperclip-data:/paperclip
+
+    restart: unless-stopped
+
+volumes:
+  paperclip-data:
