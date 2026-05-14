@@ -3,8 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    ports:
-      - "${PAPERCLIP_PORT:-3100}:3100"
+    container_name: paperclip
     environment:
       HOST: "0.0.0.0"
       PORT: "3100"
@@ -18,7 +17,13 @@ services:
       OPENAI_MODEL: "${OPENAI_MODEL:-qwen}"
     volumes:
       - paperclip-data:/paperclip
+    networks:
+      - cloudflared-net
     restart: unless-stopped
 
 volumes:
   paperclip-data:
+
+networks:
+  cloudflared-net:
+    external: true
