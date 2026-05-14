@@ -3,23 +3,46 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+
     container_name: paperclip
+
     environment:
       HOST: "0.0.0.0"
       PORT: "3100"
       PAPERCLIP_HOME: "/paperclip"
+
       PAPERCLIP_DEPLOYMENT_MODE: "authenticated"
       PAPERCLIP_DEPLOYMENT_EXPOSURE: "private"
       PAPERCLIP_PUBLIC_URL: "${PAPERCLIP_PUBLIC_URL}"
       BETTER_AUTH_SECRET: "${BETTER_AUTH_SECRET}"
+
+      # Qwen / OpenAI-compatible endpoint
       OPENAI_API_KEY: "${OPENAI_API_KEY:-dummy}"
       OPENAI_BASE_URL: "${OPENAI_BASE_URL}"
       OPENAI_MODEL: "${OPENAI_MODEL:-qwen}"
+
+      # qwen_local adapter bazen bu isimleri de okuyor
+      API_KEY: "${OPENAI_API_KEY:-dummy}"
+      BASE_URL: "${OPENAI_BASE_URL}"
+      baseUrl: "${OPENAI_BASE_URL}"
+      QWEN_API_KEY: "${OPENAI_API_KEY:-dummy}"
+      QWEN_BASE_URL: "${OPENAI_BASE_URL}"
+
     volumes:
       - paperclip-data:/paperclip
+
     networks:
       - cloudflared-net
+
     restart: unless-stopped
+
+    post_start:
+      - command: >
+          sh -lc "
+          mkdir -p /paperclip/instances/default/data/run-logs &&
+          chmod -R 777 /paperclip/instances/default/data
+          "
+        user: root
 
 volumes:
   paperclip-data:
